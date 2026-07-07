@@ -1,0 +1,84 @@
+# ============================================
+# Java / Maven
+# ============================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Maven
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# ============================================
+# 敏感配置文件（禁止提交到GitHub）
+# ============================================
+# 本地开发环境配置（含数据库密码、密钥等）
+application-dev.yml
+application-local.yml
+application-prod.yml
+application-prd.yml
+
+# ============================================
+# Node / Frontend (vue-management)
+# ============================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor directories and files
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vue
+.vite/
+*.tsbuildinfo
+
+# ============================================
+# 其他
+# ============================================
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3

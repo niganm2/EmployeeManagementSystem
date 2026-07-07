@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--条件查询SQL-->
+<mapper namespace="com.yule.mapper.EmpMapper">
+    <!--    //更新员工信息-->
+    <update id="updateById">
+        update emp
+        <set>
+            <if test="emp.username != null and emp.username != ''">
+                username = #{emp.username},
+            </if>
+            <if test="emp.password != null and emp.password != ''">
+                password = #{emp.password},
+            </if>
+            <if test="emp.name != null and emp.name != ''">
+                name = #{emp.name},
+            </if>
+            <if test="emp.gender != null">
+                gender = #{emp.gender},
+            </if>
+            <if test="emp.phone != null and emp.phone != ''">
+                phone = #{emp.phone},
+            </if>
+            <if test="emp.job != null">
+                job = #{emp.job},
+            </if>
+            <if test="emp.salary != null">
+                salary = #{emp.salary},
+            </if>
+            <if test="emp.image != null and emp.image != ''">
+                image = #{emp.image},
+            </if>
+            <if test="emp.entryDate != null">
+                entry_date = #{emp.entryDate},
+            </if>
+            <if test="emp.deptId != null">
+                dept_id = #{emp.deptId},
+            </if>
+            <if test="emp.updateTime != null">
+                update_time = #{emp.updateTime}
+            </if>
+        </set>
+        where id = #{emp.id}
+    </update>
+    <!--    批量删除员工信息-->
+    <delete id="deleteByIds">
+        delete from emp where id in
+        <foreach item="id" collection="ids" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+<!--    //条件查询员工信息-->
+    <select id="list" resultType="com.yule.pojo.Emp">
+        select e.*, d.name deptName
+        from emp e
+        left join dept d on e.dept_id = d.id
+        <where>
+            <if test="name != null and name != ''">
+                and e.name like concat('%', #{name}, '%')
+            </if>
+            <if test="gender != null">
+                and e.gender = #{gender}
+            </if>
+            <if test="begin != null">
+                and e.entry_date &gt;= #{begin}
+            </if>
+            <if test="end != null">
+                and e.entry_date &lt;= #{end}
+            </if>
+        </where>
+        order by e.update_time desc
+    </select>
+
+    <!-- 根据条件统计员工数量（不关联部门表，性能更优） -->
+    <select id="countByCondition" resultType="java.lang.Long">
+        select count(*)
+        from emp e
+        <where>
+            <if test="name != null and name != ''">
+                and e.name like concat('%', #{name}, '%')
+            </if>
+            <if test="gender != null">
+                and e.gender = #{gender}
+            </if>
+            <if test="begin != null">
+                and e.entry_date &gt;= #{begin}
+            </if>
+            <if test="end != null">
+                and e.entry_date &lt;= #{end}
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据部门ID统计员工数量（不关联部门表，性能更优） -->
+    <select id="countByDeptId" resultType="java.lang.Long">
+        select count(*) from emp where dept_id = #{deptId}
+    </select>
+
+    <!--    定义resultMap-->
+    <resultMap id="EmpResultMap" type="com.yule.pojo.Emp">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="phone" property="phone"/>
+        <result column="job" property="job"/>
+        <result column="salary" property="salary"/>
+        <result column="image" property="image"/>
+        <result column="entry_date" property="entryDate"/>
+        <result column="dept_id" property="deptId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <!-- 一对多：映射 exprList -->
+        <collection property="exprList" ofType="com.yule.pojo.EmpExpr">
+            <id column="ee_id" property="id"/>
+            <result column="ee_emp_id" property="empId"/>
+            <result column="ee_begin" property="begin"/>
+            <result column="ee_end" property="end"/>
+            <result column="ee_company" property="company"/>
+            <result column="ee_job" property="job"/>
+        </collection>
+    </resultMap>
+    <!-- 根据id查询员工信息和工作经历    -->
+    <select id="getById" resultMap="EmpResultMap">
+        select e.*,
+               ee.id      ee_id,
+               ee.emp_id  ee_emp_id,
+               ee.begin   ee_begin,
+               ee.end     ee_end,
+               ee.company ee_company,
+               ee.job     ee_job
+        from emp e
+                 left join emp_expr ee on e.id = ee.emp_id
+        where e.id = #{id}
+    </select>
+<!--        //统计所有部门的员工人数信息-->
+    <select id="countEmpJobData" resultType="java.util.Map">
+        select (case
+                    when job = 1 then '班主任'
+                    when job = 2 then '讲师'
+                    when job = 3 then '学工主管'
+                    when job = 4 then '教研主管'
+                    when job = 5 then '咨询师'
+                    else '其他' end) job,
+               count(*)              empCount
+        from emp
+        group by job
+        order by empCount
+    </select>
+<!--    //统计所有部门的员工性别人数信息-->
+    <select id="countEmpGenderData" resultType="java.util.Map">
+        select if(gender = 1, '男性员工', '女性员工') name,
+               count(*) value
+        from emp
+        group by gender
+    </select>
+
+    <!--    //统计各部门员工人数信息-->
+    <select id="countEmpDeptData" resultType="java.util.Map">
+        select d.name name,
+               count(e.id) value
+        from dept d
+        left join emp e on d.id = e.dept_id
+        group by d.id, d.name
+        order by d.id
+    </select>
+
+    <!--    //统计每月入职人数信息-->
+    <select id="countEmpEntryData" resultType="java.util.Map">
+        select date_format(entry_date, '%Y-%m') name,
+               count(*) value
+        from emp
+        where entry_date is not null
+        group by date_format(entry_date, '%Y-%m')
+        order by name
+    </select>
+</mapper>

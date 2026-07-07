@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--条件查询SQL-->
+<mapper namespace="com.yule.mapper.ClazzMapper">
+    <!-- 条件查询班级信息 -->
+    <select id="list" resultType="com.yule.pojo.Clazz">
+        select *
+        from clazz
+        <where>
+            <!-- 班级名称模糊查询 -->
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <!-- 结课时间范围查询：开始时间 -->
+            <if test="begin != null">
+                and end_time >= #{begin}
+            </if>
+            <!-- 结课时间范围查询：结束时间 -->
+            <if test="end != null">
+                and end_time &lt;= #{end}
+            </if>
+        </where>
+        order by update_time desc
+    </select>
+
+    <select id="findByName" resultType="com.yule.pojo.Clazz">
+        select *
+        from clazz
+        where name like concat('%', #{name}, '%')
+        limit 1
+    </select>
+</mapper>

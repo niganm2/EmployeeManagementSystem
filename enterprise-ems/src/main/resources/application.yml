@@ -1,0 +1,227 @@
+# ============================================
+# 主配置文件（公共配置）
+# 敏感配置请在 application-dev.yml 中配置
+# ============================================
+spring:
+  application:
+    name: enterprise-ems
+  autoconfigure:
+    report:
+      enabled: false
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multpart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    org.springframework.boot.autoconfigure: WARN
+    org.apache.tomcat.util.net.NioEndpoint: WARN
+    com.yule: DEBUG
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+# AI配置（公共部分 - 不含敏感密钥）
+ai:
+  job-mapping:
+    1: 班主任
+    2: 讲师
+    3: 学工主管
+    4: 教研主管
+    5: 咨询师
+  nlp:
+    intent-keywords:
+      add:
+        - 添加
+        - 新增
+        - 创建
+        - 录入
+        - insert
+        - 加
+        - 增加
+      update:
+        - 修改
+        - 更新
+        - 编辑
+        - update
+        - 改
+        - 调整
+        - 调动
+        - 调
+        - 移到
+        - 转移
+        - 分配
+      delete:
+        - 删除
+        - 移除
+        - del
+        - delete
+        - remove
+        - 注销
+        - 账号
+        - 权限
+      query:
+        - 查询
+        - 查看
+        - 看看
+        - 列出
+        - find
+        - search
+        - 查找
+        - 搜索
+        - list
+        - 有多少
+        - 多少个
+        - 有几个
+        - 人数
+        - 导出
+        - 统计
+        - 总数
+        - count
+        - 哪些
+        - 哪个
+        - 超过
+        - 不足
+        - 最多
+        - 最少
+        - 大于
+        - 低于
+        - 之后
+        - 之前
+        - 之间
+        - 毕业
+        - 在读
+        - 薪资
+        - 最高
+        - 最低
+        - 姓
+        - 开头
+        - 尾号
+    entity-prefixes:
+      emp:
+        - 员工
+        - 人员
+        - 同事
+      dept:
+        - 部门
+      stu:
+        - 学生
+        - 学员
+      clazz:
+        - 班级
+        - 班
+    invalid-names:
+      - 员工
+      - 部门
+      - 多少
+      - 总数
+      - count
+      - 查询
+      - 查看
+      - 添加
+      - 新增
+      - 创建
+      - 修改
+      - 删除
+      - 查找
+      - 搜索
+      - 列出
+      - 到
+      - 从
+      - 有
+      - 人员
+      - 档案
+      - 信息
+      - 导出
+      - 统计
+      - 多少位
+      - 几个
+      - 位
+      - 个
+      - 哪些
+      - 哪个
+      - 什么
+      - 谁
+      - 哪
+      - 超过
+      - 不足
+      - 少于
+      - 最多
+      - 最少
+      - 平均
+      - 学生
+      - 学员
+      - 班级
+      - 人数
+      - 几个班
+      - 之后
+      - 之前
+      - 大于
+      - 低于
+      - 之间
+      - 最高
+      - 最低
+      - 毕业
+      - 在读
+      - 姓
+      - 名字
+      - 开头
+      - 尾号
+      - 都有谁
+    query-message-keywords:
+      - 多少
+      - 明细
+      - 呢
+      - 查询
+      - 查看
+      - 看看
+      - 列出
+      - find
+      - search
+      - 查找
+      - 搜索
+      - 有多少
+      - 多少个
+      - 有几个
+      - 人数
+      - 统计
+      - 总数
+      - 导出
+      - 哪个
+      - 什么
+      - 哪些
+      - 哪
+      - 超过
+      - 不足
+      - 最多
+      - 最少
+      - 大于
+      - 之后
+      - 之前
+      - 毕业
+      - 在读
+      - 薪资
+      - 最高
+      - 最低
+      - 低于
+      - 之间
+      - 姓
+      - 开头
+      - 尾号
+      - 都有谁
+    name-suffix: 的
